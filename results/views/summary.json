@@ -1,0 +1,42 @@
+{
+  "args": {
+    "data": "/kaggle/working/data",
+    "out": "/kaggle/working/views",
+    "stages": [
+      "windows",
+      "order",
+      "halves"
+    ],
+    "dim": 64,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "windows": [
+      1,
+      2,
+      5,
+      10,
+      20,
+      50,
+      0
+    ],
+    "contexts": 6,
+    "sasrec_lens": [
+      10,
+      50
+    ],
+    "max_len": 200,
+    "max_minutes": 20.0,
+    "epochs": null,
+    "device": "cuda"
+  },
+  "python": "3.13.16",
+  "torch": "2.11.0+cu130",
+  "device": "Tesla T4",
+  "halves_users": [
+    3020,
+    3020
+  ]
+}

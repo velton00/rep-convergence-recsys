@@ -1,0 +1,55 @@
+{
+  "args": {
+    "data": "/tmp/data",
+    "movies_dataset": "/kaggle/input/datasets/rounakbanik/the-movies-dataset",
+    "previous": [
+      "/kaggle/input/datasets/velton0/past-two-test/movielens_results/movielens/embeddings",
+      "/kaggle/input/datasets/velton0/past-two-test/views_results/views/embeddings"
+    ],
+    "out": "/kaggle/working/llm",
+    "llm": [
+      "Qwen/Qwen2.5-0.5B",
+      "Qwen/Qwen2.5-1.5B",
+      "Qwen/Qwen2.5-3B",
+      "Qwen/Qwen2.5-7B",
+      "Qwen/Qwen2.5-14B"
+    ],
+    "variants": [
+      "title",
+      "title_genres",
+      "title_rating",
+      "title_plot",
+      "title_plot_rating"
+    ],
+    "readings": [
+      "last",
+      "mean"
+    ],
+    "windows": [
+      1,
+      2,
+      3,
+      5,
+      10,
+      20,
+      50,
+      100,
+      200,
+      0
+    ],
+    "alpha": 0.75,
+    "k": 10,
+    "n_perm": 10,
+    "batch_size": 16,
+    "max_words": 120,
+    "max_hours": 10.0,
+    "scratch": "/tmp/llm_features",
+    "keep_weights": false
+  },
+  "prompt": "This movie: \"{text}\" means in one word:\"",
+  "n_films": 3390,
+  "python": "3.13.16",
+  "torch": "2.11.0+cu130",
+  "device": "Tesla T4",
+  "hours": 1.39
+}

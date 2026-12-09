@@ -1,0 +1,6 @@
+llm,num_params,dtype,n_layers,dim,minutes_extract,minutes_compare
+Qwen__Qwen2.5-0.5B,494032768,torch.float16,25,896,2.23,0.32
+Qwen__Qwen2.5-1.5B,1543714304,torch.float16,29,1536,4.37,0.43
+Qwen__Qwen2.5-3B,3085938688,torch.float16,37,2048,8.76,0.66
+Qwen__Qwen2.5-7B,7615616512,torch.float16,29,3584,20.68,0.75
+Qwen__Qwen2.5-14B,14770033664,torch.float16,49,5120,41.75,2.08
