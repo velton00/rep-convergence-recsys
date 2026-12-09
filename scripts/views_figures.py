@@ -40,7 +40,7 @@ ORDER = {  # series: (label, colour)
     "sasrec_d64_f1": ("200 последних", "#04342c"),
     "sasrec_d64_len50": ("50 последних", "#1d9e75"),
     "sasrec_d64_len10": ("10 последних", "#5dcaa5"),
-    "sasrec_d64_shuffled": ("перемешанная", "#6250d6"),
+    "sasrec_d64_shuffled": ("случайный порядок", "#6250d6"),
     "mf_d64_f1": ("MF", "#2a78d6"),
 }
 HALF_ROWS = {
@@ -113,7 +113,7 @@ def draw_fingerprint(ax, values, color, label, lw=1.4):
 def window_ruler(ax) -> None:
     ax.set_xticks(np.arange(len(WINDOWS)), WINDOW_LABELS)
     ax.set_xlim(-0.4, len(WINDOWS) - 0.6)
-    ax.set_xlabel("Окно PMI $w$, фильмов", color=INK)
+    ax.set_xlabel("Окно PMI $w$, позиций", color=INK)
 
 
 def figure_windows(views, main, out: Path) -> pd.DataFrame:
@@ -174,7 +174,7 @@ def figure_windows(views, main, out: Path) -> pd.DataFrame:
     right.set_ylim(0, 1.0)
     right.set_xlabel("Окно обучения Item2Vec", color=INK)
     right.set_ylabel("Согласие с поправкой на шум", color=INK)
-    right.set_title("К кому ближе Item2Vec", loc="left", fontsize=9, color=INK)
+    right.set_title("Согласие Item2Vec с MF и SASRec", loc="left", fontsize=9, color=INK)
     for ax in (left, right):
         style(ax)
         comma(ax, 1)
@@ -262,8 +262,8 @@ def figure_halves(views, out: Path) -> pd.DataFrame:
     height = 0.36
     bars = {}
     for offset, people, color, label in (
-        (height / 2, "same", SAME, "одни и те же люди"),
-        (-height / 2, "different", DIFFERENT, "разные люди"),
+        (height / 2, "same", SAME, "одна группа"),
+        (-height / 2, "different", DIFFERENT, "разные группы"),
     ):
         bars[label] = ax.barh(y + offset, table[people], height=height, color=color)
         for yy, value in zip(y + offset, table[people], strict=True):
@@ -273,7 +273,7 @@ def figure_halves(views, out: Path) -> pd.DataFrame:
     ax.set_xlim(0, 0.68)
     ax.xaxis.set_major_locator(MultipleLocator(0.1))
     ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: _comma(v, 1)))
-    ax.set_xlabel("Доля общих соседей, mutual $k$-NN", color=INK)
+    ax.set_xlabel("Калиброванная доля общих соседей", color=INK)
     legend = fig.legend(
         list(bars.values()),
         list(bars),

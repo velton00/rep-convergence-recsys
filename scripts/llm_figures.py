@@ -28,10 +28,10 @@ SIZES = {
     "Qwen__Qwen2.5-14B": 14,
 }
 TEXTS = {  # variant: (label, colour)
-    "title_genres": ("название и жанры", "#eda100"),
-    "title_rating": ("название и рейтинг", "#6250d6"),
-    "title": ("только название", "#0d366b"),
-    "title_plot": ("название и сюжет", "#e34948"),
+    "title_genres": ("название, год, жанры", "#eda100"),
+    "title_rating": ("название, год,\nстатистика оценок", "#6250d6"),
+    "title": ("название и год", "#0d366b"),
+    "title_plot": ("название, год, сюжет", "#e34948"),
 }
 SIZE_RAMP = ["#c6bff1", "#9e92e6", "#7a69d9", "#5440bd", "#2f1f86"]
 WINDOWS = ["1", "2", "3", "5", "10", "20", "50", "100", "200", "all"]
@@ -83,7 +83,7 @@ def size_figure(s: pd.DataFrame, out: Path) -> None:
     first = fig.legend(
         [h for h, _ in handles],
         [t for _, t in handles],
-        title="Qwen читает:",
+        title="Описание фильма:",
         title_fontsize=8,
         alignment="left",
         loc="upper left",
@@ -95,7 +95,7 @@ def size_figure(s: pd.DataFrame, out: Path) -> None:
     dashed = Line2D([], [], color=TEXTS["title_genres"][1], lw=1.0, ls=(0, (4, 3)))
     second = fig.legend(
         [dashed],
-        ["только жанры,\nбез нейросети"],
+        ["вектор жанров,\nбез нейросети"],
         loc="upper left",
         bbox_to_anchor=(0.66, box.y0 - 0.04),
         **common,
@@ -134,7 +134,7 @@ def ruler_figure(s: pd.DataFrame, out: Path) -> None:
         y = llm[llm.llm == name].set_index("w")["calibrated"].reindex(WINDOWS).to_numpy()
         handles.append(draw(left, y, color, f"{size:g}".replace(".", ",")))
     left.set_ylim(0, 0.14)
-    left.set_title("Qwen2.5 по одному названию", loc="left", fontsize=9, color=INK)
+    left.set_title("Qwen2.5: название и год", loc="left", fontsize=9, color=INK)
     left.legend(
         [h for h, _ in handles],
         [t for _, t in handles],
@@ -168,7 +168,7 @@ def ruler_figure(s: pd.DataFrame, out: Path) -> None:
         ax.set_xticks(x, WINDOW_LABELS)
         ax.set_xlim(-0.4, len(x) - 0.6)
         ax.yaxis.set_major_formatter(comma(2))
-        ax.set_xlabel("Окно PMI $w$, фильмов", color=INK)
+        ax.set_xlabel("Окно PMI $w$, позиций", color=INK)
         legend = ax.get_legend()
         if legend.get_title():
             legend.get_title().set_color(INK_SOFT)

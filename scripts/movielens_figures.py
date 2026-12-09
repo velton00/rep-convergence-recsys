@@ -451,7 +451,7 @@ def figure_agreement_fractions(extra, out: Path) -> pd.DataFrame | None:
     fig.subplots_adjust(left=0.085, right=0.855, top=0.9, bottom=0.16, wspace=0.5)
     left, right = fig.subplots(1, 2, sharey=True)
     left.set_ylim(0, table["calibrated"].max() * 1.06)
-    for ax, title in ((left, "Копии одной модели (разные сиды)"), (right, "Разные архитектуры")):
+    for ax, title in ((left, "Повторные запуски одной модели"), (right, "Разные архитектуры")):
         style_axes(ax)
         ax.set_title(title, loc="left", fontsize=9, color=INK)
     lines_by_model(left, table[table["model"] != ""], "fraction", "calibrated")
@@ -503,7 +503,7 @@ SASREC_DIMS = {16: "#5dcaa5", 64: "#1d9e75", 256: "#04342c"}
 def window_axis(ax) -> None:
     ax.set_xticks(range(len(WINDOWS)), WINDOW_LABELS)
     ax.set_xlim(-0.4, len(WINDOWS) - 0.6)
-    ax.set_xlabel("Окно PMI $w$, фильмов", color=INK)
+    ax.set_xlabel("Окно PMI $w$, позиций", color=INK)
 
 
 def fingerprint_table(extra: pd.DataFrame, measure: str = "mknn") -> pd.DataFrame:

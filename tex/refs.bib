@@ -3,6 +3,13 @@
 %  на примере рекомендательных систем»
 % Порядок записей совпадает с нумерацией в тексте.
 
+% Управление стилем IEEEtran: больше трёх авторов -> первый автор и et al.
+@IEEEtranBSTCTL{IEEEexample:BSTcontrol,
+  CTLuse_forced_etal       = "yes",
+  CTLmax_names_forced_etal = "3",
+  CTLnames_show_etal       = "1"
+}
+
 @inproceedings{huh2024platonic,
   author    = {Huh, Minyoung and Cheung, Brian and Wang, Tongzhou and Isola, Phillip},
   title     = {{Position: The Platonic Representation Hypothesis}},
@@ -26,7 +33,7 @@
   author    = {Gr{\"o}ger, Fabian and Wen, Shuo and Brbi{\'c}, Maria},
   title     = {{Revisiting the Platonic Representation Hypothesis: An Aristotelian View}},
   booktitle = {Proceedings of the 43rd International Conference on Machine Learning (ICML)},
-  series    = {Proceedings of Machine Learning Research},
+  series    = {PMLR},
   volume    = {306},
   pages     = {36724--36766},
   year      = {2026},
@@ -120,6 +127,7 @@
   booktitle = {Proceedings of the 36th International Conference on Machine Learning (ICML)},
   series    = {PMLR},
   volume    = {97},
+  pages     = {3519--3529},
   year      = {2019},
   language  = {english}
 }
@@ -145,7 +153,7 @@
 }
 
 @article{sucholutsky2023aligned,
-  author   = {Sucholutsky, Ilia and Muttenthaler, Lukas and others},
+  author   = {Sucholutsky, Ilia and others},
   title    = {{Getting Aligned on Representational Alignment}},
   journal  = {Transactions on Machine Learning Research (TMLR)},
   year     = {2025},
@@ -212,7 +220,7 @@
 @misc{collins2025complementarity,
   author       = {Collins, Liam and Kumar, Bhuvesh and Ju, Clark Mingxuan and Zhao, Tong and Loveland, Donald and Neves, Leonardo and Shah, Neil},
   title        = {{Exploiting ID-Text Complementarity via Ensembling for Sequential Recommendation}},
-  howpublished = {arXiv:2512.17820},
+  howpublished = {arXiv:2512.17820v1},
   year         = {2025},
   language     = {english}
 }
@@ -239,6 +247,7 @@
   booktitle = {Proceedings of the 41st International Conference on Machine Learning (ICML)},
   series    = {PMLR},
   volume    = {235},
+  pages     = {58484--58509},
   year      = {2024},
   language  = {english}
 }
@@ -302,6 +311,7 @@
   booktitle = {Proceedings of the 38th International Conference on Machine Learning (ICML)},
   series    = {PMLR},
   volume    = {139},
+  pages     = {8748--8763},
   year      = {2021},
   language  = {english}
 }
@@ -333,7 +343,7 @@
 }
 
 @inproceedings{muennighoff2023bloomz,
-  author    = {Muennighoff, Niklas and Wang, Thomas and others},
+  author    = {Muennighoff, Niklas and others},
   title     = {{Crosslingual Generalization through Multitask Finetuning}},
   booktitle = {Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (ACL)},
   pages     = {15991--16111},
@@ -369,7 +379,7 @@
 }
 
 @misc{qwen2024qwen25,
-  author       = {{Qwen} and Yang, An and Yang, Baosong and Zhang, Beichen and Hui, Binyuan and Zheng, Bo and Yu, Bowen and others},
+  author       = {{Qwen} and others},
   title        = {{Qwen2.5 Technical Report}},
   howpublished = {arXiv:2412.15115},
   year         = {2024},
@@ -380,13 +390,15 @@
   author       = {Banik, Rounak},
   title        = {{The Movies Dataset: Metadata on over 45,000 Movies}},
   howpublished = {Kaggle},
+  url          = {https://www.kaggle.com/datasets/rounakbanik/the-movies-dataset},
+  note         = {Files movies\_metadata.csv and links.csv; accessed Dec.~2026},
   year         = {2017},
   language     = {english}
 }
 
 @inproceedings{rendle2009bpr,
   author    = {Rendle, Steffen and Freudenthaler, Christoph and Gantner, Zeno and Schmidt-Thieme, Lars},
-  title     = {{BPR}: Bayesian Personalized Ranking from Implicit Feedback},
+  title     = {{BPR: Bayesian Personalized Ranking from Implicit Feedback}},
   booktitle = {Proceedings of the 25th Conference on Uncertainty in Artificial Intelligence (UAI)},
   pages     = {452--461},
   year      = {2009},
@@ -395,7 +407,7 @@
 
 @inproceedings{mikolov2013word2vec,
   author    = {Mikolov, Tomas and Sutskever, Ilya and Chen, Kai and Corrado, Greg and Dean, Jeffrey},
-  title     = {Distributed Representations of Words and Phrases and their Compositionality},
+  title     = {{Distributed Representations of Words and Phrases and Their Compositionality}},
   booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
   volume    = {26},
   year      = {2013},
@@ -404,7 +416,7 @@
 
 @article{levy2015improving,
   author   = {Levy, Omer and Goldberg, Yoav and Dagan, Ido},
-  title    = {Improving Distributional Similarity with Lessons Learned from Word Embeddings},
+  title    = {{Improving Distributional Similarity with Lessons Learned from Word Embeddings}},
   journal  = {Transactions of the Association for Computational Linguistics},
   volume   = {3},
   pages    = {211--225},
@@ -414,7 +426,7 @@
 
 @inproceedings{jiang2024prompteol,
   author    = {Jiang, Ting and Huang, Shaohan and Luan, Zhongzhi and Wang, Deqing and Zhuang, Fuzhen},
-  title     = {Scaling Sentence Embeddings with Large Language Models},
+  title     = {{Scaling Sentence Embeddings with Large Language Models}},
   booktitle = {Findings of the Association for Computational Linguistics: EMNLP 2024},
   pages     = {3182--3196},
   year      = {2024},
@@ -423,7 +435,7 @@
 
 @article{spearman1904proof,
   author   = {Spearman, Charles},
-  title    = {The Proof and Measurement of Association between Two Things},
+  title    = {{The Proof and Measurement of Association between Two Things}},
   journal  = {The American Journal of Psychology},
   volume   = {15},
   number   = {1},
@@ -434,7 +446,7 @@
 
 @inproceedings{kingma2015adam,
   author    = {Kingma, Diederik P. and Ba, Jimmy},
-  title     = {Adam: A Method for Stochastic Optimization},
+  title     = {{Adam: A Method for Stochastic Optimization}},
   booktitle = {International Conference on Learning Representations (ICLR)},
   year      = {2015},
   language  = {english}
