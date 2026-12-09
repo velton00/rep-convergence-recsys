@@ -1,0 +1,102 @@
+% Одностраничный слайд по статье. Компиляция: pdfLaTeX
+\RequirePackage[T2A]{fontenc}
+\documentclass[t,aspectratio=169,11pt,hyperref={unicode}]{beamer}
+
+\usepackage{cmap}
+\usepackage[utf8]{inputenc}
+\usepackage[english,russian]{babel}
+\usepackage{amsmath,amssymb}
+
+% Оформление то же, что в slides.tex, но без подвала
+\usetheme{default}
+\usefonttheme[onlymath]{serif}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{}
+\setbeamersize{text margin left=0.8cm,text margin right=0.8cm}
+
+\definecolor{accent}{HTML}{1B365D}
+\definecolor{muted}{HTML}{6B6B6B}
+\definecolor{hairline}{HTML}{B4B4B4}
+
+\setbeamercolor{normal text}{fg=black}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{frametitle}{fg=accent}
+\setbeamerfont{frametitle}{size=\normalsize,series=\bfseries}
+
+\makeatletter
+\newlength{\innerw}
+\setbeamertemplate{frametitle}{%
+  \setlength{\innerw}{\dimexpr\paperwidth-\beamer@leftmargin-\beamer@rightmargin\relax}%
+  \nointerlineskip
+  \vskip1.4ex
+  \vbox{\hsize=\innerw\raggedright
+    \usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}\insertframetitle\par}%
+  \vskip0.8ex
+  \hbox{\textcolor{accent}{\rule{\innerw}{0.6pt}}}%
+  \vskip-0.6ex
+}
+\makeatother
+
+\newcommand{\head}[1]{{\usebeamercolor[fg]{structure}\bfseries #1}\par\vspace{2pt}}
+
+\begin{document}
+
+\begin{frame}{Сходимость представлений нейросетей разных архитектур, модальностей
+  и~задач на~примере рекомендательных систем}
+\vspace*{-0.9em}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.55\textwidth}
+\scriptsize
+\setlength{\abovedisplayskip}{2pt}\setlength{\belowdisplayskip}{2pt}
+\setlength{\abovedisplayshortskip}{1pt}\setlength{\belowdisplayshortskip}{2pt}
+\head{Вопрос}
+Гипотеза платоновского представления~[1]: с~ростом масштаба модели разных
+модальностей сходятся к~общей модели реальности. Для JEPA она доказана~[4],
+но~оценки зависят от~размера выборки~[2] и~калибровки меры~[3]. Верно~ли это
+для рекомендательных моделей?
+
+\smallskip
+\head{Постановка}
+Векторы $n$~товаров: $F_\theta\in\mathbb{R}^{n\times d}$ у~рекомендательной модели,
+$G\in\mathbb{R}^{n\times d'}$ у~языковой по~описаниям. Обучение при условиях~$\omega$
+(размер, данные, число задач,~$\lambda$):
+\[
+  \theta^{*}(\omega)=\arg\min_{\theta}\,\mathcal{L}_{\mathrm{rec}}(\theta;R_\omega)
+  +\lambda\|\theta\|_2^2.
+\]
+Мера~--- калиброванная доля общих $k$~ближайших соседей:
+\[
+  \tilde m_k=m_k-\mathbb{E}_{\pi}\,m_k(F,G_{\pi}),\quad
+  m_k=\tfrac{1}{nk}\sum\nolimits_{i}\bigl|N_k^F(i)\cap N_k^G(i)\bigr|.
+\]
+Ищем зависимость $\tilde m_k$ от~$\omega$ и~её связь с~NDCG@$K$; эталон~--- ядро
+PMI~[1,\,5].
+\end{column}
+\begin{column}{0.42\textwidth}
+\scriptsize
+\head{Базовый эксперимент: WIT-1024~[1]}
+\centering
+\includegraphics[width=0.82\linewidth]{figures/wit1024_alignment_slides.pdf}\par
+\raggedright
+\smallskip
+1024 пары «картинка~--- подпись», $k=10$. Выравнивание растёт с~размером обеих
+моделей: от~0,087 до~0,131, в~9--13 раз выше случайного уровня.
+\end{column}
+\end{columns}
+
+\vfill
+{\color{hairline}\rule{\linewidth}{0.4pt}}\par\smallskip
+\scriptsize
+{\usebeamercolor[fg]{structure}\bfseries Дальше:} MovieLens-1M~--- MF, Item2Vec и~SASRec против языковых моделей;
+эталон PMI.
+
+\smallskip
+{\tiny\color{muted}%
+[1]~Huh и~др., 2024;\enspace [2]~Koepke и~др., 2026;\enspace [3]~Gröger и~др., 2026;\enspace
+[4]~Balestriero, LeCun, 2026;\enspace [5]~Levy, Goldberg, 2014.\par
+Талменев В.\,А., Центральный университет, научный трек\hfill
+\href{https://github.com/velton00/rep-convergence-recsys}{github.com/velton00/rep-convergence-recsys}\par}
+\vspace{2pt}
+\end{frame}
+
+\end{document}

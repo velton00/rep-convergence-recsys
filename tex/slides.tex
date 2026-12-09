@@ -112,7 +112,7 @@
   разных архитектур, модальностей и~задач на~примере рекомендательных систем}
 \author[Талменев В.\,А.]{Талменев Владимир Александрович}
 \institute{Центральный университет\\Научный трек}
-\date{11 ноября 2026~г.}
+\date{20 ноября 2026~г.}
 
 \begin{document}
 
@@ -265,6 +265,228 @@
 \small
 Порядок величины тот~же, что в~\cite{koepke2026cave}; там~же показано, что на~больших
 выборках значение падает. Далее~--- рекомендательные модели на~MovieLens.
+\end{frame}
+
+%----------------------------------------------------------------------
+\begin{frame}{Основной эксперимент: MovieLens-1M}
+Цель~--- проверить, сходятся~ли представления фильмов у~рекомендательных моделей между
+собой, с~эталоном из данных и~с~языковыми моделями.
+
+\medskip
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}p{0.13\textwidth}L@{}}
+\toprule
+Данные & MovieLens-1M~\cite{harper2015movielens}: 6\,040 пользователей, 3\,416 фильмов,
+  987\,531 просмотр в~обучении; последний фильм каждого~--- тест, предпоследний~---
+  валидация \\
+Модели & MF (BPR), Item2Vec~\cite{barkan2016item2vec} с~окном~5,
+  SASRec~\cite{kang2018sasrec}; $d=16\ldots256$, три seed, 10--100\,\% пользователей;
+  BLOOMZ 0,56--7,1~млрд~\cite{muennighoff2023bloomz} по~строке <<название (год).
+  Жанры:~\ldots>> \\
+Меры & mutual $k$-NN ($k=10$), rank similarity, CKA и~Прокруст~\cite{klabunde2025resi},
+  калибровка перестановками~\cite{groger2026aristotelian}; случайный уровень
+  $k/(n-1)\approx0{,}003$ \\
+Эталон & $K_{\mathrm{PMI}}$ совместных просмотров~\cite{huh2024platonic,levy2014implicit},
+  без нейросети \\
+Объём & 72 рекомендательные модели, 5 языковых, 8\,983 оценки сходства \\
+\bottomrule
+\end{tabularx}
+\end{frame}
+
+%----------------------------------------------------------------------
+\begin{frame}{Качество моделей и~их согласие}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\includegraphics[width=\linewidth]{figures/movielens_quality_vs_dim.pdf}
+\end{column}
+\begin{column}{0.46\textwidth}
+\centering
+\includegraphics[width=0.8\linewidth]{figures/movielens_pairs_d64.pdf}
+\end{column}
+\end{columns}
+
+\small
+\begin{itemize}
+  \item Слева качество: SASRec точнее всех, NDCG@10~=~0,18 при $d=128$; MF и~Item2Vec~---
+    0,02--0,03, популярность~--- 0,018.
+  \item Справа доля общих соседей при $d=64$: копии одной модели 0,40--0,62,
+    разные архитектуры 0,21--0,37, случайно 0,003.
+\end{itemize}
+\end{frame}
+
+%----------------------------------------------------------------------
+\begin{frame}{Результат 1: больше данных~--- модели ближе}
+\centering
+\includegraphics[width=0.76\textwidth]{figures/movielens_agreement_vs_fraction.pdf}
+
+\raggedright
+\small
+\begin{itemize}
+  \item Обучение на 10--100\,\% пользователей, сравнение на 2\,492 фильмах, у~которых
+    и~при 10\,\% не меньше 5~просмотров.
+  \item Разные архитектуры: от 0,11--0,22 до 0,27--0,46, рост по~всем четырём мерам;
+    часть роста даёт устойчивость самих моделей.
+\end{itemize}
+\end{frame}
+
+%----------------------------------------------------------------------
+\begin{frame}{Результат 2: у~каждой модели своё окно}
+\centering
+\includegraphics[width=0.72\textwidth]{figures/movielens_window_fingerprint.pdf}
+
+\raggedright
+\small
+Эталон $w$: пары не дальше $w$ позиций,
+$K^{(w)}_{\mathrm{PMI}}(i,j)=\log\bigl(N_w(i,j)\,T_w/N_w(i)\,N_w(j)\bigr)$.
+\begin{itemize}
+  \item Пик: MF~--- вся история, Item2Vec (обучен с~окном~5)~--- 20, SASRec~--- 20, 10, 1
+    при $d=16$, 64, 256.
+  \item Окна объясняют, кто с~кем совпадает: $R^2$ по 675 парам 0,77~$\to$~0,86.
+\end{itemize}
+\end{frame}
+
+%----------------------------------------------------------------------
+\begin{frame}{Результат 3: языковые модели знают почти только жанры}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.55\textwidth}
+\vspace{-2pt}
+\includegraphics[width=\linewidth]{figures/movielens_llm_vs_size_d64.pdf}
+\end{column}
+\begin{column}{0.42\textwidth}
+\small
+\begin{itemize}
+  \item Сходство BLOOMZ с~рекомендательными моделями 0,07--0,10: выше случайного,
+    но в~2--5 раз ниже, чем между ними самими.
+  \item От 0,56 до 7,1~млрд параметров почти не меняется.
+  \item Лучший слой~--- нулевой, то~есть эмбеддинги токенов.
+  \item Вектор жанров без нейросети даёт 0,05--0,08 (пунктир).
+\end{itemize}
+\end{column}
+\end{columns}
+
+\vfill
+\small
+На~входе только название, год и~жанры; кроме того, языковые модели частично помнят
+сам MovieLens-1M~\cite{dipalma2025memorize}.
+\end{frame}
+
+%----------------------------------------------------------------------
+\begin{frame}{Результат 3: у~Qwen сходство растёт с~размером}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.55\textwidth}
+\vspace{-2pt}
+\includegraphics[width=\linewidth]{figures/qwen_size.pdf}
+\end{column}
+\begin{column}{0.42\textwidth}
+\small
+\begin{itemize}
+  \item Сходство растёт с~размером при любом тексте: по~названию~--- с~0,03 до~0,08.
+  \item 14~млрд по~одному названию уже выше вектора жанров (0,082 против 0,069).
+  \item Сюжет не~помогает, рейтинг немного поднимает.
+  \item От~3~млрд лучший слой~--- в~середине сети (у~BLOOMZ нулевой).
+\end{itemize}
+\end{column}
+\end{columns}
+
+\vfill
+\footnotesize
+Qwen2.5~\cite{qwen2024qwen25}, 3390 фильмов с~сюжетом~\cite{banik2017movies}; вектор~---
+среднее по~токенам текста; сходство~--- среднее по~MF, Item2Vec, SASRec. Последний токен
+промпта в~целом не~лучше.
+\end{frame}
+
+%----------------------------------------------------------------------
+\begin{frame}{Результат 3: на~линейке окон текст стоит рядом с~MF}
+\centering
+\includegraphics[width=0.68\textwidth]{figures/qwen_ruler.pdf}
+
+\raggedright
+\small
+\begin{itemize}
+  \item Qwen любого размера ближе всего к~PMI по~всей истории, как MF (у~SASRec пик
+    на~10, у~Item2Vec на~20). Так при любом тексте.
+  \item С~поправкой на~шум Qwen ближе всего к~MF и~Item2Vec на~всей истории: текст
+    знает вкус человека, а~не~порядок просмотров.
+  \item Но до~рекомендательных моделей далеко: 0,19 против 0,43--0,61 между ними.
+\end{itemize}
+\end{frame}
+
+%----------------------------------------------------------------------
+\begin{frame}{Результат 4: без порядка SASRec становится похож на~MF}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.53\textwidth}
+\vspace{-2pt}
+\includegraphics[width=\linewidth]{figures/views_order.pdf}
+\end{column}
+\begin{column}{0.44\textwidth}
+\small
+\begin{itemize}
+  \setlength{\itemsep}{1pt}
+  \item Те~же модель, люди и~фильмы, только истории перемешаны: кривая растёт
+    к~<<всей истории>>, как у~MF.
+  \item С~поправкой на шум согласие с~MF 0,64, с~обычным SASRec~0,35.
+  \item Качество падает до уровня MF: NDCG@10 0,17~$\to$~0,04.
+  \item Чем короче история, тем короче окно: на~10 последних фильмах пик на~окне~3.
+\end{itemize}
+\end{column}
+\end{columns}
+
+\vfill
+\footnotesize
+48 моделей при $d=64$, три seed. Поправка на шум: согласие двух моделей делим на
+среднее геометрическое их согласия со своими копиями.
+\end{frame}
+
+%----------------------------------------------------------------------
+\begin{frame}{Результат 4: окно Item2Vec решает, к~кому он ближе}
+\centering
+\includegraphics[width=0.76\textwidth]{figures/views_windows.pdf}
+
+\raggedright
+\small
+\begin{itemize}
+  \item Чем шире окно обучения, тем правее пик (20, 50, вся история) и~тем ближе модель
+    к~MF: с~поправкой на шум 0,41~$\to$~0,72; без поправки CKA с~MF 0,37~$\to$~0,59.
+  \item При окнах 1--20 пик держится на~20; модель с~окном <<вся история>> шумная,
+    её копии совпадают лишь на~0,19.
+\end{itemize}
+\end{frame}
+
+%----------------------------------------------------------------------
+\begin{frame}{Результат 5: разные люди~--- та~же общая картина}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.53\textwidth}
+\vspace{-2pt}
+\includegraphics[width=\linewidth]{figures/views_halves.pdf}
+\end{column}
+\begin{column}{0.44\textwidth}
+\small
+\begin{itemize}
+  \item Пользователи разделены на две половины по 3\,020 человек; сравнение на
+    3\,193 фильмах, которые обе половины посмотрели не меньше 5~раз.
+  \item Разные архитектуры на разных людях сохраняют 89--95\,\% согласия: общее
+    у~них~--- свойство всех зрителей, а~не выборки.
+  \item Копии одной модели теряют около трети: их делает похожими и~общая выборка.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+%----------------------------------------------------------------------
+\begin{frame}{Что дальше}
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.19\textwidth}LL@{}}
+\toprule
+\textbf{Шаг} & \textbf{Что делаем} & \textbf{Что ожидаем} \\
+\midrule
+Дообучение на~парах & текстовая модель на~парах из поведения: один человек или
+  соседние просмотры & пары <<один человек>> ведут к~MF, <<соседние>>~--- к~SASRec,
+  как в~результате~4~\cite{balestriero2026jepa} \\
+Статья & разделы с~методом и~результатами MovieLens & --- \\
+\bottomrule
+\end{tabularx}
 \end{frame}
 
 %----------------------------------------------------------------------

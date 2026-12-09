@@ -11,6 +11,7 @@ requires-python = ">=3.10"
 authors = [{ name = "Талменев Владимир Александрович" }]
 dependencies = [
     "numpy",
+    "scipy",
     "pandas",
     "matplotlib",
     "pillow",
@@ -20,6 +21,8 @@ dependencies = [
     "accelerate",
     "timm>=1.0",
     "datasets",
+    "scikit-learn",
+    "psutil",
 ]
 
 [project.optional-dependencies]
@@ -41,3 +44,4 @@ known-first-party = ["repconv"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]
+markers = ["slow: end-to-end runs of the scripts"]
